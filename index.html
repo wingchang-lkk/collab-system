@@ -1,0 +1,318 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-TW"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;跨部門協作系統&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&amp;family=Noto+Sans+TC:wght@300;400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 全域基礎樣式 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--ink: #1c1c1c;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--ink-light: #555;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--ink-mute: #999;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--white: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--rule: #ddd8d0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 提案 (紅) */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-proposal { --accent: #c0391b; --accent-bg: #fdf0ec; --paper: #f7f4f0; --paper-warm: #eeebe5; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 進度 (綠) */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-progress { --accent: #2a6b3c; --accent-bg: #edf4ef; --paper: #f4f6f4; --paper-warm: #e8ede8; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 決策 (藍) */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-decision { --accent: #1a4870; --accent-bg: #edf2f8; --paper: #f4f4f7; --paper-warm: #eaeaf0; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>* { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Noto Sans TC', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; font-size: 14px; line-height: 1.75; transition: background 0.3s; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 導覽列 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-tabs {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: sticky; top: 0; z-index: 100;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1c1c1c; display: flex; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-tabs button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: transparent; border: 1px solid #444; color: #aaa;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 8px 16px; cursor: pointer; font-size: 14px; font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-tabs button:hover { border-color: #888; color: #fff; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-tabs button.active { background: var(--tab-color); border-color: var(--tab-color); color: #fff; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 共通佈局 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-content { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-content.active { display: block; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header { background: var(--ink); padding: 28px 40px 24px; position: relative; overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header-badge { display: inline-block; background: var(--accent); color: white; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 10px; margin-bottom: 10px; font-weight: 700; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header h1 { font-family: 'Noto Serif TC', serif; font-size: 24px; color: white; font-weight: 700; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header .sub { color: #888; font-size: 12px; margin-top: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.notice-bar { background: var(--accent-bg); border-left: 3px solid var(--accent); padding: 10px 40px; font-size: 12px; color: var(--accent); font-weight: 500; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.body { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section { margin-bottom: 28px; background: var(--white); border: 1px solid var(--rule); overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-head { background: var(--paper-warm); border-bottom: 1px solid var(--rule); padding: 12px 24px; display: flex; align-items: center; gap: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-num { width: 24px; height: 24px; background: var(--ink); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-title { font-weight: 700; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-body { padding: 24px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 表單元素 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.field { margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.label { display: flex; align-items: baseline; gap: 6px; margin-bottom: 7px; font-weight: 700; font-size: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input, textarea, select { width: 100%; border: 1px solid var(--rule); padding: 10px 13px; font-size: 13px; background: var(--paper); outline: none; border-radius: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input:focus, textarea:focus { border-color: var(--ink); background: white; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-submit { padding: 12px 32px; background: var(--ink); color: white; border: none; font-weight: 700; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.submit-bar { position: sticky; bottom: 0; background: white; border-top: 1px solid var(--rule); padding: 16px 24px; display: flex; gap: 12px; align-items: center; max-width: 720px; margin: 0 auto; z-index: 10; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 複用原有的樣式部分... */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.remove-btn { color: var(--ink-mute); cursor: pointer; border: 1px solid var(--rule); background: none; width: 32px; height: 38px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.extra-row { display: grid; grid-template-columns: 1fr 2fr 32px; gap: 8px; margin-bottom: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; align-items: center; justify-content: center; color: white; text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.overlay.show { display: flex; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.overlay-box { background: white; color: black; padding: 40px; max-width: 400px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media(max-width:600px){ .grid-2 { grid-template-columns: 1fr; } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="tab-proposal" id="main-body"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;nav class="nav-tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="btn-p1" class="active" style="--tab-color: #c0391b" onclick="switchTab('proposal')"&gt;新提案申請&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="btn-p2" style="--tab-color: #2a6b3c" onclick="switchTab('progress')"&gt;進度追蹤&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="btn-p3" style="--tab-color: #1a4870" onclick="switchTab('decision')"&gt;決策請求&lt;/button&gt;</p>
+<p class="p1">&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="proposal" class="tab-content active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="header-badge"&gt;跨部門協作週會&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;新提案申請表&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="sub"&gt;請於會議前 48 小時完成填寫&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-head"&gt;&lt;div class="section-num"&gt;1&lt;/div&gt;&lt;div class="section-title"&gt;提案基本資訊&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="field"&gt;&lt;div class="label"&gt;提案名稱 *&lt;/div&gt;&lt;input type="text" id="p1_title"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="field"&gt;&lt;div class="label"&gt;提案日期 *&lt;/div&gt;&lt;input type="date" id="p1_date"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;提案部門 *&lt;/div&gt;&lt;input type="text" id="p1_dept"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;提案人姓名 *&lt;/div&gt;&lt;input type="text" id="p1_proposer"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;涉及部門 *&lt;/div&gt;&lt;input type="text" id="p1_related"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-head"&gt;&lt;div class="section-num"&gt;2&lt;/div&gt;&lt;div class="section-title"&gt;問題背景&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;現況描述 *&lt;/div&gt;&lt;textarea id="p1_situation"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;提案目標 *&lt;/div&gt;&lt;textarea id="p1_goal"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;解決方向 *&lt;/div&gt;&lt;textarea id="p1_solution"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-head"&gt;&lt;div class="section-title"&gt;通知對象&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;填寫人 Email *&lt;/div&gt;&lt;input type="email" id="p1_email_self"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;其他收件人&lt;/div&gt;&lt;div id="p1_recipients"&gt;&lt;/div&gt;&lt;button onclick="addRecipient('p1_recipients')"&gt;+ 新增&lt;/button&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="submit-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-submit" onclick="submitProposal()"&gt;送出提案&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="progress" class="tab-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="header-badge"&gt;跨部門協作週會&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;進度追蹤更新表&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="sub"&gt;案件狀態更新與卡關回報&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-head"&gt;&lt;div class="section-num"&gt;1&lt;/div&gt;&lt;div class="section-title"&gt;案件狀態&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;案件名稱 *&lt;/div&gt;&lt;input type="text" id="p2_case_name"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="label"&gt;進度狀態 *&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="p2_status"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="green"&gt;🟢 進行中（照計畫）&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="yellow"&gt;🟡 進行中（輕微落後）&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="red"&gt;🔴 停滯 / 卡關&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="done"&gt;✅ 已完成&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;本週重點工作 *&lt;/div&gt;&lt;textarea id="p2_this_week"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;卡關或風險 *&lt;/div&gt;&lt;textarea id="p2_risk"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-head"&gt;&lt;div class="section-title"&gt;通知對象&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;填寫人 Email *&lt;/div&gt;&lt;input type="email" id="p2_email_self"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="p2_recipients"&gt;&lt;/div&gt;&lt;button onclick="addRecipient('p2_recipients')"&gt;+ 新增&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="submit-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-submit" onclick="submitProgress()"&gt;送出更新&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="decision" class="tab-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="header-badge"&gt;跨部門協作週會&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;決策請求表&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="sub"&gt;請清楚列出選項與利弊&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-head"&gt;&lt;div class="section-num"&gt;1&lt;/div&gt;&lt;div class="section-title"&gt;決策背景&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;決策標題 *&lt;/div&gt;&lt;input type="text" id="p3_title"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;提案人 *&lt;/div&gt;&lt;input type="text" id="p3_proposer"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;背景說明 *&lt;/div&gt;&lt;textarea id="p3_background"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-head"&gt;&lt;div class="section-num"&gt;2&lt;/div&gt;&lt;div class="section-title"&gt;選項分析&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;選項 A&lt;/div&gt;&lt;textarea id="p3_opt_a" placeholder="優缺點分析"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;選項 B&lt;/div&gt;&lt;textarea id="p3_opt_b" placeholder="優缺點分析"&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-head"&gt;&lt;div class="section-title"&gt;通知對象&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field"&gt;&lt;div class="label"&gt;填寫人 Email *&lt;/div&gt;&lt;input type="email" id="p3_email_self"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="p3_recipients"&gt;&lt;/div&gt;&lt;button onclick="addRecipient('p3_recipients')"&gt;+ 新增&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="submit-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-submit" onclick="submitDecision()"&gt;送出決策請求&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="overlay" id="overlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="overlay-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 id="overlay-title"&gt;✅ 送出成功&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="overlay-msg" style="margin: 20px 0; color: #666;"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-submit" onclick="closeOverlay()"&gt;關閉&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 初始化 EmailJS</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(function(){ emailjs.init({ publicKey: '3I2s7sdN5U9y-y3A8' }); })();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 分頁切換邏輯</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function switchTab(tabName) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 切換 Body class (換色)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('main-body').className = 'tab-' + tabName;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 切換內容顯示</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.tab-content').forEach(el =&gt; el.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById(tabName).classList.add('active');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 切換按鈕狀態</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.nav-tabs button').forEach(btn =&gt; btn.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const activeBtn = { 'proposal': 'btn-p1', 'progress': 'btn-p2', 'decision': 'btn-p3' };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById(activeBtn[tabName]).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 通用的新增收件人功能</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addRecipient(containerId) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const container = document.getElementById(containerId);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>div.className = 'extra-row';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>div.innerHTML = `&lt;input type="text" placeholder="姓名" class="r-name"&gt;&lt;input type="email" placeholder="Email" class="r-email"&gt;&lt;button class="remove-btn" onclick="this.parentElement.remove()"&gt;×&lt;/button&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 取得收件人清單</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getRecipients(containerId, selfEmail) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const list = [{email: 'wingchang@l-kk.tw', label: 'PM'}];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(selfEmail) list.push({email: selfEmail, label: '填寫人'});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll(`#${containerId} .extra-row`).forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const email = row.querySelector('.r-email').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const name = row.querySelector('.r-name').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(email) list.push({email: email, label: name || email});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return list;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 各表單提交邏輯 ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function submitProposal() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const selfEmail = document.getElementById('p1_email_self').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(!selfEmail || !document.getElementById('p1_title').value) return alert('請填寫必填欄位');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recipients = getRecipients('p1_recipients', selfEmail);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const body = `【新提案】${document.getElementById('p1_title').value}\n提案人：${document.getElementById('p1_proposer').value}\n現況：${document.getElementById('p1_situation').value}`;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>sendEmails(recipients, '新提案', body);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function submitProgress() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const selfEmail = document.getElementById('p2_email_self').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recipients = getRecipients('p2_recipients', selfEmail);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const body = `【進度追蹤】${document.getElementById('p2_case_name').value}\n狀態：${document.getElementById('p2_status').value}\n內容：${document.getElementById('p2_this_week').value}`;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>sendEmails(recipients, '進度更新', body);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function submitDecision() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const selfEmail = document.getElementById('p3_email_self').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recipients = getRecipients('p3_recipients', selfEmail);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const body = `【決策請求】${document.getElementById('p3_title').value}\n背景：${document.getElementById('p3_background').value}\n選項A：${document.getElementById('p3_opt_a').value}`;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>sendEmails(recipients, '決策請求', body);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function sendEmails(recipients, type, content) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const btn = event.target;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.disabled = true; btn.textContent = '傳送中...';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const promises = recipients.map(r =&gt;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>emailjs.send('service_72ldfcm', 'template_ie8foio', {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>to_emails: r.email,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>subject: `【${type}】系統通知`,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>body: content + `\n\n通知對象：${recipients.map(x=&gt;x.label).join(', ')}`</p>
+<p class="p1"><span class="Apple-converted-space">            </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Promise.all(promises).then(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showOverlay(`已成功送出${type}，共通知 ${recipients.length} 位人員。`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).catch(err =&gt; alert('傳送失敗')).finally(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.disabled = false; btn.textContent = '重新送出';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showOverlay(msg) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('overlay-msg').textContent = msg;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('overlay').classList.add('show');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeOverlay() { document.getElementById('overlay').classList.remove('show'); }</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
